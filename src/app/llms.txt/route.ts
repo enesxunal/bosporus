@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { COMPANY, storeOpeningHoursLineEn } from "@/lib/company";
 import { getCategories } from "@/lib/products";
-import { getAllRatgeberSlugs } from "@/lib/ratgeber";
+import { RATGEBER_ARTICLES } from "@/lib/ratgeber";
 import { NON_SEO_CATEGORY_SLUGS } from "@/lib/category-seo";
 
 const BASE = COMPANY.website.replace(/\/$/, "");
@@ -12,8 +12,8 @@ export function GET() {
     .map((c) => `- ${c.name_de}: ${BASE}/products/${c.slug}`)
     .join("\n");
 
-  const ratgeber = getAllRatgeberSlugs()
-    .map((slug) => `- ${BASE}/ratgeber/${slug}`)
+  const ratgeber = RATGEBER_ARTICLES
+    .map((article) => `- ${article.h1}: ${BASE}/ratgeber/${article.slug}`)
     .join("\n");
 
   const body = `# Bosporus GmbH
@@ -29,8 +29,11 @@ ${BASE}
 ## Business
 Food and beverage wholesale for restaurants, kiosks, cafés, snack bars, retailers and other commercial customers.
 
-## Online ordering
-Online ordering is available to approved commercial (B2B) customers only. Minimum order value applies.
+## Online ordering and verification
+Online ordering is available only to commercial (B2B) customers after manual account approval. A German VAT identification number (USt-IdNr.) is optional when applying; the company may request business verification. Minimum order requirements depend on the ordering and delivery terms. No online checkout for private consumers.
+
+## Business account application
+${BASE}/register
 
 ## In-store shopping
 Private consumers may also shop directly at the Cologne-Ossendorf location.
@@ -44,8 +47,17 @@ ${storeOpeningHoursLineEn()}
 ## Main categories
 ${categories}
 
-## Ratgeber (guides)
+## Buyer guides (German-language, editorial)
 ${ratgeber}
+
+## Source of truth and freshness
+The website's individual product pages are authoritative for current prices, units, stock display and ordering availability. Guides explain categories and identified catalog products but do not guarantee current stock, certifications or fixed prices. Official company identity and hours are listed on the website's legal and contact pages.
+
+## Product catalog
+${BASE}/products
+
+## Legal identity
+${BASE}/impressum
 
 ## Contact
 ${BASE}/contact

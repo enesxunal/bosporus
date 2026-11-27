@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/api-auth";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { validateVatId } from "@/lib/vies";
 import { B2B_ONLY_MODE } from "@/lib/shop-mode";
 
 /** Mevcut B2C hesabını toptancı başvurusuna çevirir */
@@ -22,8 +23,15 @@ export async function POST(request: Request) {
   const companyAddress = body.companyAddress?.trim() ?? "";
   const vatId = body.vatId?.trim().toUpperCase() ?? "";
 
-  if (!companyName || !companyAddress || !vatId) {
+  if (!companyName || !companyAddress) {
     return NextResponse.json({ error: "Firmenangaben erforderlich" }, { status: 400 });
+  }
+  if (vatId && !/^DE\d{9}$/.test(vatId)) {
+    return NextResponse.json({ error: "USt-IdNr. muss aus DE + 9 Ziffern bestehen." }, { status: 400 });
+  }
+  const vies = vatId ? await validateVatId(vatId) : null;
+  if (vies && !vies.valid && vies.error !== "VIES API nicht erreichbar" && vies.error !== "Verbindungsfehler bei VIES") {
+    return NextResponse.json({ error: vies.error ?? "USt-IdNr. ungültig" }, { status: 400 });
   }
 
   const admin = createAdminClient();
@@ -53,7 +61,7 @@ export async function POST(request: Request) {
       role: "b2b_pending",
       company_name: companyName,
       company_address: companyAddress,
-      vat_id: vatId,
+      vat_id: vatId || null,
       vat_verified: false,
     })
     .eq("id", auth.user.id);

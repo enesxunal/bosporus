@@ -57,7 +57,7 @@ export default async function AboutPage({
           </p>
           <p className="text-bosporus-muted leading-relaxed">{t("story")}</p>
           <p className="text-bosporus-muted leading-relaxed mt-4">
-            Unser Online-Shop richtet sich an Gewerbekunden – Registrierung mit USt-IdNr., Freigabe und
+            Unser Online-Shop richtet sich an Gewerbekunden – Registrierung auch ohne USt-IdNr., Prüfung, Freigabe und
             Bestellung ab 500 € Mindestbestellwert. An unserem Standort in Köln-Ossendorf können jedoch
             auch Privatkunden direkt vor Ort einkaufen. Parkplätze stehen vor Ort zur Verfügung.
           </p>

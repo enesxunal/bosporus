@@ -47,6 +47,18 @@ const PRODUCT_SEO_OVERRIDES: Record<
   string,
   { description?: string; titleSuffix?: string }
 > = {
+  "elidor-shampoo-definierte-locken-400ml": {
+    description: "Elidor Shampoo Definierte Locken 400 ml im Bosporus Großhandel Köln. Varianten vergleichen; Onlinebestellung nach Gewerbe-Freigabe, Privatkauf vor Ort.",
+  },
+  "elidor-shampoo-feuchtigkeit-glanz-400ml": {
+    description: "Elidor Shampoo Feuchtigkeit & Glanz 400 ml bei Bosporus Köln. Sortiment für Handel und Gewerbe vergleichen; Privatkunden kaufen vor Ort.",
+  },
+  "elidor-shampoo-perfekte-glatte-400ml": {
+    description: "Elidor Shampoo Perfekte Glätte 400 ml im Bosporus Großhandel Köln. Artikel und Gebinde prüfen; Onlinebestellung nach Gewerbe-Freigabe.",
+  },
+  "elidor-shampoo-lichtschimmer-seideneffekt-400ml": {
+    description: "Elidor Shampoo Lichtschimmer + Seideneffekt 400 ml bei Bosporus Köln. Varianten im Katalog vergleichen, Gewerbeeinkauf nach Freigabe.",
+  },
   "ayfit-ayran-250ml": {
     description:
       "Ayfit Ayran 250 ml im Bosporus Großhandel Köln – für Gastronomie, Dönerladen und Lebensmittelhandel. Online für Gewerbekunden, vor Ort auch für Privatkunden.",

@@ -157,7 +157,6 @@ function RegisterForm() {
               label={tb("vatId")}
               value={b2bForm.vatId}
               onChange={(e) => setB2bForm({ ...b2bForm, vatId: e.target.value.toUpperCase() })}
-              required
               placeholder="DE123456789"
             />
             <p className="text-xs text-bosporus-muted mt-1">{tb("vatHint")}</p>

@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   const { companyName, companyAddress, vatId, email, password, phone, contactPerson, locale: bodyLocale } = body;
   const locale: "de" | "tr" = bodyLocale === "tr" ? "tr" : "de";
 
-  if (!companyName || !companyAddress || !vatId || !email || !password || !phone || !contactPerson) {
+  if (!companyName || !companyAddress || !email || !password || !phone || !contactPerson) {
     return NextResponse.json({ error: "Alle Felder sind Pflicht" }, { status: 400 });
   }
 
@@ -38,15 +38,18 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!/^DE\d{9}$/.test(vatId.replace(/\s/g, ""))) {
+  const normalizedVatId = typeof vatId === "string" ? vatId.replace(/\s/g, "").toUpperCase() : "";
+  if (normalizedVatId && !/^DE\d{9}$/.test(normalizedVatId)) {
     return NextResponse.json(
-      { error: "Nur deutsche USt-IdNr. (DE + 9 Ziffern)" },
+      { error: locale === "tr" ? "KDV numarası DE + 9 rakam şeklinde olmalı." : "USt-IdNr. muss aus DE + 9 Ziffern bestehen." },
       { status: 400 }
     );
   }
 
-  const vies = await validateVatId(vatId);
-  if (!vies.valid) {
+  // USt-IdNr. olmayan işletmeler de başvurabilir; yönetici onayı zorunludur.
+  // VIES erişilemezse başvuru engellenmez, doğrulama manuel yapılır.
+  const vies = normalizedVatId ? await validateVatId(normalizedVatId) : null;
+  if (vies && !vies.valid && vies.error !== "VIES API nicht erreichbar" && vies.error !== "Verbindungsfehler bei VIES") {
     return NextResponse.json({ error: vies.error ?? "USt-IdNr. ungültig" }, { status: 400 });
   }
 
@@ -56,8 +59,6 @@ export async function POST(request: Request) {
   }
 
   const normalizedEmail = String(email).trim().toLowerCase();
-  const normalizedVatId = vatId.replace(/\s/g, "").toUpperCase();
-
   const { data, error } = await admin.auth.admin.createUser({
     email: normalizedEmail,
     password,
@@ -84,8 +85,8 @@ export async function POST(request: Request) {
       role: "b2b_pending",
       company_name: companyName,
       company_address: companyAddress,
-      vat_id: normalizedVatId,
-      vat_verified: true,
+      vat_id: normalizedVatId || null,
+      vat_verified: false,
       locale,
       phone: normalizedPhone,
     };
@@ -152,6 +153,6 @@ export async function POST(request: Request) {
       locale === "tr"
         ? "Kurumsal başvuru alındı! Lütfen e-postanızı doğrulayın. Verilerinizi kontrol edip hesabınızı açacağız."
         : "Gewerbeanfrage eingegangen! Bitte bestätigen Sie Ihre E-Mail. Wir prüfen Ihre Daten und schalten Ihr Konto frei.",
-    viesName: vies.name,
+    viesName: vies?.valid ? vies.name : undefined,
   });
 }

@@ -69,7 +69,7 @@ const PAGES: Record<string, { title: string; description: string }> = {
   "/register": {
     title: "Gewerbe registrieren",
     description:
-      "Gewerbekonto bei Bosporus Köln erstellen (USt-IdNr.). Nach Freigabe: Nettopreise, Min. 500 €, erste Lieferung gratis.",
+      "Gewerbekonto bei Bosporus Köln beantragen (USt-IdNr. optional). Nach Freigabe: Nettopreise, Min. 500 €, erste Lieferung gratis.",
   },
   "/faq": {
     title: "Häufige Fragen",

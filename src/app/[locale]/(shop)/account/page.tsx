@@ -337,12 +337,12 @@ export default function AccountPage() {
                 required
               />
               <Input
-                label={locale === "tr" ? "Vergi Numarası" : "Steuernummer"}
+                label={locale === "tr" ? "KDV numarası (varsa)" : "USt-IdNr. (falls vorhanden)"}
                 value={upgradeVat}
                 onChange={(e) => setUpgradeVat(e.target.value.toUpperCase())}
                 placeholder="DE123456789"
-                required
               />
+              <p className="text-xs text-bosporus-muted">{locale === "tr" ? "Zorunlu değil. İşletmeniz numara olmadan da yönetici onayına başvurabilir." : "Optional. Ihr Gewerbe wird auch ohne USt-IdNr. manuell geprüft."}</p>
               <Button type="submit" loading={upgrading}>
                 {locale === "tr" ? "Toptancı başvurusu gönder" : "Gewerbe beantragen"}
               </Button>

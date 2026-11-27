@@ -1,4 +1,5 @@
 import { ADDITIONAL_RATGEBER_ARTICLES } from "./ratgeber-seo-expansion";
+import { SEARCH_OPPORTUNITY_ARTICLES } from "./ratgeber-search-opportunities";
 
 export type RatgeberFaq = { question: string; answer: string };
 
@@ -134,7 +135,7 @@ export const RATGEBER_ARTICLES: RatgeberArticle[] = [
         heading: "Typischer Bedarf in der Gastronomie",
         paragraphs: [
           "Für die tägliche Küche brauchen Gastronomiebetriebe frische und haltbare Lebensmittel, passende Getränke, Tiefkühlware für schnelle Gerichte sowie Gewürze und Saucen. Bosporus strukturiert das Sortiment in Kategorien wie Lebensmittel, Getränke, Tiefkühl, Gewürze und Saucen.",
-          "Gewerbekunden registrieren sich mit USt-IdNr., erhalten nach Prüfung Nettopreise und bestellen online. Mindestbestellwert 500 €, erste Lieferung gratis.",
+          "Gewerbekunden können sich auch ohne USt-IdNr. registrieren, erhalten nach Prüfung Nettopreise und bestellen online. Mindestbestellwert 500 €, erste Lieferung gratis.",
         ],
       },
       {
@@ -180,6 +181,7 @@ export const RATGEBER_ARTICLES: RatgeberArticle[] = [
     keywords: ["Tiefkühl Großhandel Köln", "TK Gastronomie"],
   },
   ...ADDITIONAL_RATGEBER_ARTICLES,
+  ...SEARCH_OPPORTUNITY_ARTICLES,
 ];
 
 export function getRatgeberArticle(slug: string): RatgeberArticle | undefined {

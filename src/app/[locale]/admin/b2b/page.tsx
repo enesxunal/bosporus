@@ -10,7 +10,7 @@ interface B2bRow {
   email: string;
   company_name: string;
   company_address: string;
-  vat_id: string;
+  vat_id: string | null;
   phone?: string | null;
   contact_person?: string | null;
   created_at: string;
@@ -75,7 +75,7 @@ export default function AdminB2bPage() {
               {p.contact_person && (
                 <p className="text-sm text-bosporus-gray-800">Ansprechpartner: {p.contact_person}</p>
               )}
-              <p className="text-sm text-bosporus-muted">{p.email} · {p.vat_id}</p>
+              <p className="text-sm text-bosporus-muted">{p.email} · {p.vat_id ? `USt-IdNr.: ${p.vat_id}` : "USt-IdNr. yok — işletme belgesini kontrol edin"}</p>
               {p.phone && (
                 <p className="text-sm text-bosporus-gray-800">
                   <a href={`tel:${p.phone.replace(/\s/g, "")}`} className="hover:text-bosporus">📱 {p.phone}</a>
