@@ -201,6 +201,12 @@ export function trackGenerateLead(source = "b2b_register"): void {
   }
 }
 
+/** A successfully created B2B account is both a GA4 sign-up and a lead. */
+export function trackB2bRegistrationSuccess(source = "b2b_register"): void {
+  trackSignUp("b2b");
+  trackGenerateLead(source);
+}
+
 /** Favorilere ekleme (GA4 add_to_wishlist — Ads/Meta primary conversion değil) */
 export function trackAddToWishlist(item: {
   item_id: string;

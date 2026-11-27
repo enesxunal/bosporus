@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
-import { trackGenerateLead } from "@/lib/analytics";
+import { trackB2bRegistrationSuccess } from "@/lib/analytics";
 import {
   trackB2bApplicationSubmitted,
   trackRegistrationCompleted,
@@ -74,7 +74,7 @@ function RegisterForm() {
       }
       setStatus("success");
       setMessage(data.message ?? "");
-      trackGenerateLead("b2b_register");
+      trackB2bRegistrationSuccess();
       trackRegistrationCompleted(locale);
       trackB2bApplicationSubmitted(locale);
     } catch {

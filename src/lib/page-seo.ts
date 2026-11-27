@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { absoluteUrl, metadataTitleSegment, resolveMetadataTitle } from "@/lib/seo";
+import {
+  absoluteUrl,
+  germanOnlyLanguages,
+  metadataTitleSegment,
+  resolveMetadataTitle,
+} from "@/lib/seo";
 
 /** Tüm public SEO Almanca — locale sadece noindex / hreflang için */
 export const SITE_SEO = {
@@ -127,11 +132,6 @@ function deUrl(path: string): string {
   return absoluteUrl(path.startsWith("/") ? path : `/${path}`);
 }
 
-function trUrl(path: string): string {
-  if (!path || path === "/") return absoluteUrl("/tr");
-  return absoluteUrl(`/tr${path.startsWith("/") ? path : `/${path}`}`);
-}
-
 /** Private/utility pages – never index (DE or TR) */
 const NOINDEX_PATHS = new Set([
   "/cart",
@@ -165,12 +165,7 @@ export function shopPageMetadata(path: string, locale: string): Metadata {
     description: page.description,
     alternates: {
       canonical,
-      languages: {
-        de: deUrl(path),
-        "de-DE": deUrl(path),
-        tr: trUrl(path),
-        "x-default": deUrl(path),
-      },
+      languages: germanOnlyLanguages(deUrl(path)),
     },
     openGraph: {
       title: path === "/" ? page.title : resolveMetadataTitle(titleSegment),

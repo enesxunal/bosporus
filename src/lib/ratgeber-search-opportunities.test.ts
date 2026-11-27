@@ -14,6 +14,7 @@ describe("GSC-supported Elidor search opportunity", () => {
     expect(getRatgeberArticle(guide.slug)).toEqual(guide);
     const meta = ratgeberMetadata(guide.title, guide.description, guide.slug, "de");
     expect(meta.alternates?.canonical).toBe("https://www.bosporus-gmbh.com/ratgeber/elidor-shampoo-grosshandel");
+    expect(meta.alternates?.languages).not.toHaveProperty("tr");
     expect(meta.robots).toMatchObject({ index: true });
     expect(ratgeberMetadata(guide.title, guide.description, guide.slug, "tr").robots).toMatchObject({ index: false });
   });

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Source_Sans_3 } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import { COMPANY } from "@/lib/company";
-import { absoluteUrl, siteGraphJsonLd } from "@/lib/seo";
+import { absoluteUrl, germanOnlyLanguages, siteGraphJsonLd } from "@/lib/seo";
 import { SITE_SEO } from "@/lib/page-seo";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { AnalyticsLoader } from "@/components/layout/AnalyticsLoader";
@@ -48,12 +48,7 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: "/",
-      languages: {
-        de: "/",
-        "de-DE": "/",
-        tr: "/tr",
-        "x-default": "/",
-      },
+      languages: germanOnlyLanguages("/"),
     },
     appleWebApp: { capable: true, title: "Bosporus" },
     icons: {

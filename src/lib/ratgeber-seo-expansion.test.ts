@@ -33,6 +33,7 @@ describe("Search-intent SEO guide expansion", () => {
       const trMeta = ratgeberMetadata(article.title, article.description, article.slug, "tr");
       const schema = ratgeberArticleJsonLd(article);
       expect(meta.alternates?.canonical).toBe("https://www.bosporus-gmbh.com/ratgeber/" + article.slug);
+      expect(meta.alternates?.languages).not.toHaveProperty("tr");
       expect(meta.robots).toMatchObject({ index: true, follow: true });
       expect(trMeta.robots).toMatchObject({ index: false, follow: true });
       expect(schema["@type"]).toBe("Article");

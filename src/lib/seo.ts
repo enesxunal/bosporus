@@ -82,6 +82,19 @@ export function absoluteUrl(path: string): string {
   return `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/**
+ * Only publish alternates that are eligible for indexing. Turkish routes
+ * currently reuse the German SEO copy and are intentionally noindex, so they
+ * must not be advertised as hreflang targets until localized pages exist.
+ */
+export function germanOnlyLanguages(url: string) {
+  return {
+    de: url,
+    "de-DE": url,
+    "x-default": url,
+  };
+}
+
 export function productPath(locale: string, sku: string): string {
   const prefix = locale === "de" ? "" : `/${locale}`;
   return `${prefix}/product/${encodeURIComponent(sku)}`;
@@ -156,12 +169,7 @@ export function productMetadata(product: Product, locale: string): Metadata {
     description: desc,
     alternates: {
       canonical: url,
-      languages: {
-        de: absoluteUrl(productPath("de", product.sku)),
-        "de-DE": absoluteUrl(productPath("de", product.sku)),
-        tr: absoluteUrl(productPath("tr", product.sku)),
-        "x-default": absoluteUrl(productPath("de", product.sku)),
-      },
+      languages: germanOnlyLanguages(absoluteUrl(productPath("de", product.sku))),
     },
     openGraph: {
       title: resolveMetadataTitle(titleSegment),
@@ -192,12 +200,7 @@ export function categoryMetadata(
     description: seo.description,
     alternates: {
       canonical: url,
-      languages: {
-        de: absoluteUrl(categoryPath("de", category.slug)),
-        "de-DE": absoluteUrl(categoryPath("de", category.slug)),
-        tr: absoluteUrl(categoryPath("tr", category.slug)),
-        "x-default": absoluteUrl(categoryPath("de", category.slug)),
-      },
+      languages: germanOnlyLanguages(absoluteUrl(categoryPath("de", category.slug))),
     },
     openGraph: {
       title: resolveMetadataTitle(titleSegment),
@@ -407,12 +410,7 @@ export function ratgeberMetadata(
     description,
     alternates: {
       canonical: url,
-      languages: {
-        de: url,
-        "de-DE": url,
-        tr: absoluteUrl(`/tr/ratgeber/${slug}`),
-        "x-default": url,
-      },
+      languages: germanOnlyLanguages(url),
     },
     openGraph: {
       title: resolveMetadataTitle(titleSegment),

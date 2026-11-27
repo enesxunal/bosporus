@@ -82,6 +82,7 @@ describe("seo helpers", () => {
     const meta = productMetadata(mockProduct(), "de");
     expect(meta.robots).toMatchObject({ index: true, follow: true });
     expect(meta.alternates?.canonical).toContain("/product/test-sku");
+    expect(meta.alternates?.languages).not.toHaveProperty("tr");
     expect(meta.title).toContain("Test Produkt");
   });
 
@@ -192,6 +193,7 @@ describe("seo helpers", () => {
       const segment = meta.title as string;
       expect(segment).toContain("Getränke Großhandel");
       expect(segment).not.toMatch(/\|\s*Bosporus\s*$/i);
+      expect(meta.alternates?.languages).not.toHaveProperty("tr");
       expect(hasDuplicateBrandInTitle(applyMetadataTitleTemplate(segment))).toBe(
         false
       );
@@ -204,6 +206,7 @@ describe("seo helpers", () => {
         const rendered = applyMetadataTitleTemplate(segment);
         expect(hasDuplicateBrandInTitle(rendered)).toBe(false);
         expect(rendered).not.toMatch(/\|\s*Bosporus\s*\|\s*Bosporus/i);
+        expect(meta.alternates?.languages).not.toHaveProperty("tr");
       }
     });
   });
