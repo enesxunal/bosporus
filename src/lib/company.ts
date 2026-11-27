@@ -42,16 +42,6 @@ export const STORE_OPENING_HOURS: Record<StoreDayKey, StoreDayHours | null> = {
   sunday: null,
 };
 
-const SCHEMA_DAY: Record<StoreDayKey, string> = {
-  monday: "Monday",
-  tuesday: "Tuesday",
-  wednesday: "Wednesday",
-  thursday: "Thursday",
-  friday: "Friday",
-  saturday: "Saturday",
-  sunday: "Sunday",
-};
-
 /** schema.org OpeningHoursSpecification (Mo–Sa; So. geschlossen) */
 export function storeOpeningHoursJsonLd() {
   return [

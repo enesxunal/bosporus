@@ -58,8 +58,9 @@ export default function AdminProductsPage() {
   }, [search]);
 
   useEffect(() => {
-    setOffset(0);
-    load(0, false);
+    let active = true;
+    queueMicrotask(() => { if (active) void load(0, false); });
+    return () => { active = false; };
   }, [load]);
 
   const syncCatalog = async (mode: "sync" | "replace" = "sync") => {

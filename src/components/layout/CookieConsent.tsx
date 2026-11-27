@@ -33,8 +33,10 @@ export function CookieConsent() {
     // React hazır: eski CSS kilidini kaldır, sadece modal kalsın (otomatik reload YOK)
     clearGate();
     document.body.style.overflow = "hidden";
-    setVisible(true);
+    let mounted = true;
+    queueMicrotask(() => { if (mounted) setVisible(true); });
     return () => {
+      mounted = false;
       document.body.style.overflow = "";
     };
   }, []);

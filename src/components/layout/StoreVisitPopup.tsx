@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { Clock3, MapPin, ShoppingBasket, Store, Truck, X } from "lucide-react";
-import { COMPANY, companyAddressLine, storeOpeningHoursLine } from "@/lib/company";
+import { companyAddressLine, storeOpeningHoursLine } from "@/lib/company";
 import { COOKIE_CONSENT_KEY } from "@/components/layout/CookieConsent";
 
 const KEY = "bosporus-store-visit-popup-last-shown-v1";
@@ -28,9 +28,10 @@ export function StoreVisitPopup() {
   }, []);
 
   useEffect(() => {
-    check();
+    let mounted = true;
+    queueMicrotask(() => { if (mounted) check(); });
     window.addEventListener("bosporus-cookie-accepted", check);
-    return () => window.removeEventListener("bosporus-cookie-accepted", check);
+    return () => { mounted = false; window.removeEventListener("bosporus-cookie-accepted", check); };
   }, [check]);
 
   useEffect(() => {

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Loader2, ArrowLeft, User, MapPin, Package, FileDown } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
@@ -54,7 +54,6 @@ interface CustomerProfile {
 
 export default function AdminOrderDetailPage() {
   const t = useTranslations("admin");
-  const locale = useLocale();
   const params = useParams();
   const id = params.id as string;
   const [order, setOrder] = useState<OrderDetail | null>(null);
@@ -64,7 +63,7 @@ export default function AdminOrderDetailPage() {
   const [msg, setMsg] = useState("");
   const [statusUpdating, setStatusUpdating] = useState(false);
 
-  const load = () => {
+  const load = useCallback(() => {
     fetch(`/api/admin/orders/${id}`)
       .then((r) => r.json())
       .then((d) => {
@@ -73,9 +72,9 @@ export default function AdminOrderDetailPage() {
         setProfile(d.profile);
       })
       .finally(() => setLoading(false));
-  };
+  }, [id]);
 
-  useEffect(() => { load(); }, [id]);
+  useEffect(() => { load(); }, [load]);
 
   const updateStatus = async (status: OrderStatus) => {
     if (!order || statusUpdating || status === order.status) return;

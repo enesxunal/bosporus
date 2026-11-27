@@ -111,9 +111,8 @@ export async function syncProductsFromJson(): Promise<{
       for (const row of batch) {
         const payload = needsPfandColumn
           ? (() => {
-              const { pfand_sku: _drop, ...rest } = row as Record<string, unknown> & {
-                pfand_sku?: unknown;
-              };
+              const rest = { ...row } as Record<string, unknown>;
+              delete rest.pfand_sku;
               return rest;
             })()
           : row;

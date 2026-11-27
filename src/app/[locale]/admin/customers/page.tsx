@@ -42,7 +42,6 @@ export default function AdminCustomersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
     const params = new URLSearchParams();
     if (search) params.set("q", search);
     fetch(`/api/admin/customers?${params}`)
@@ -55,7 +54,7 @@ export default function AdminCustomersPage() {
     <div>
       <h1 className="text-2xl font-extrabold text-metro-navy mb-6">Üyeler</h1>
 
-      <form className="flex gap-2 mb-4" onSubmit={(e) => { e.preventDefault(); setSearch(q); }}>
+      <form className="flex gap-2 mb-4" onSubmit={(e) => { e.preventDefault(); setLoading(true); setSearch(q); }}>
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-bosporus-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="E-posta veya isim ara..." className="field-input !pl-10" />

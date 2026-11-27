@@ -83,7 +83,7 @@ async function sendCampaign(
   const { data: recipients } = await query;
   const emails = (recipients ?? []).filter((r) => r.email);
 
-  const { subject: _, html } = templatePromotion({ headline, bodyHtml });
+  const { html } = templatePromotion({ headline, bodyHtml });
 
   const bulk = emails.map((r) => ({
     to: r.email,

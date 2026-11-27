@@ -1,5 +1,4 @@
 import {
-  COMPANY,
   storeOpeningHoursLineDe,
   storeOpeningHoursLineTr,
   storeWeekdayPickupHours,

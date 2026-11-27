@@ -3,7 +3,7 @@
 import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { Search } from "lucide-react";
-import { FormEvent, useState, useEffect } from "react";
+import { FormEvent, useState } from "react";
 import { BarcodeScanner } from "@/components/shared/BarcodeScanner";
 
 export function ProductSearch({ initialQuery }: { initialQuery?: string }) {
@@ -11,9 +11,11 @@ export function ProductSearch({ initialQuery }: { initialQuery?: string }) {
   const router = useRouter();
   const [q, setQ] = useState(initialQuery ?? "");
 
-  useEffect(() => {
+  const [previousQuery, setPreviousQuery] = useState(initialQuery);
+  if (previousQuery !== initialQuery) {
+    setPreviousQuery(initialQuery);
     setQ(initialQuery ?? "");
-  }, [initialQuery]);
+  }
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();

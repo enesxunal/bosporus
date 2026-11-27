@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { Search, Package, Loader2, FileDown } from "lucide-react";
@@ -33,7 +33,7 @@ function OrderTrackContent() {
   const searchParams = useSearchParams();
   const t = useTranslations("orderTrack");
   const locale = useLocale() as "de" | "tr";
-  const [orderNumber, setOrderNumber] = useState("");
+  const [orderNumber, setOrderNumber] = useState(() => searchParams.get("order") ?? "");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,11 +42,6 @@ function OrderTrackContent() {
     order: Record<string, unknown>;
     items: { product_name: string; quantity: number; line_total_gross: number }[];
   } | null>(null);
-
-  useEffect(() => {
-    const prefill = searchParams.get("order");
-    if (prefill) setOrderNumber(prefill);
-  }, [searchParams]);
 
   const track = async (e: React.FormEvent) => {
     e.preventDefault();

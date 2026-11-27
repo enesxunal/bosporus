@@ -27,7 +27,7 @@ interface ProductCardProps {
   variant?: "default" | "deal";
 }
 
-export function ProductCard({ product, profile: profileProp = null, variant = "default" }: ProductCardProps) {
+export function ProductCard({ product, profile: profileProp = null }: ProductCardProps) {
   const t = useTranslations("product");
   const locale = useLocale() as "de" | "tr";
   const loadedProfile = useShopProfile();

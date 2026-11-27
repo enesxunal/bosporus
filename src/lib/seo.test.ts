@@ -99,15 +99,15 @@ describe("seo helpers", () => {
   });
 
   it("product schema reflects stock_status rather than claiming all active items are in stock", () => {
-    const inStock = productJsonLd(mockProduct({ stock_status: "in_stock" }), "de") as Record<string, any>;
-    const soldOut = productJsonLd(mockProduct({ stock_status: "out_of_stock" }), "de") as Record<string, any>;
+    const inStock = productJsonLd(mockProduct({ stock_status: "in_stock" }), "de") as Record<string, { availability?: string; priceCurrency?: string }>;
+    const soldOut = productJsonLd(mockProduct({ stock_status: "out_of_stock" }), "de") as Record<string, { availability?: string; priceCurrency?: string }>;
     expect(inStock.offers.availability).toBe("https://schema.org/InStock");
     expect(soldOut.offers.availability).toBe("https://schema.org/OutOfStock");
     expect(soldOut.offers.priceCurrency).toBe("EUR");
   });
 
   it("does not invent Bosporus as a manufacturer's brand", () => {
-    const info = productJsonLd(mockProduct(), "de") as Record<string, any>;
+    const info = productJsonLd(mockProduct(), "de") as Record<string, unknown>;
     expect(info.brand).toBeUndefined();
   });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
@@ -107,23 +107,7 @@ export default function AccountPage() {
   const [upgrading, setUpgrading] = useState(false);
   const [expandedOrder, setExpandedOrder] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!isSupabaseConfigured()) {
-      router.replace("/login");
-      return;
-    }
-
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (!user) {
-        router.replace("/login");
-        return;
-      }
-      loadAll();
-    });
-  }, [router]);
-
-  const loadAll = async () => {
+  const loadAll = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -155,7 +139,23 @@ export default function AccountPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router, t]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) {
+      router.replace("/login");
+      return;
+    }
+
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data: { user } }) => {
+      if (!user) {
+        router.replace("/login");
+        return;
+      }
+      loadAll();
+    });
+  }, [router, loadAll]);
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();

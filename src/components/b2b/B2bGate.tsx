@@ -9,14 +9,11 @@ import { Button } from "@/components/ui/Button";
 
 export function useB2bProfile() {
   const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => isSupabaseConfigured());
   const [userId, setUserId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isSupabaseConfigured()) {
-      setLoading(false);
-      return;
-    }
+    if (!isSupabaseConfigured()) return;
     let cancelled = false;
     const supabase = createClient();
     supabase.auth
